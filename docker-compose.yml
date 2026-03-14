@@ -1,0 +1,24 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "124:125"
+    group_add:
+      - "44"
+      - "992"
+    network_mode: host
+    devices:
+      - /dev/dri:/dev/dri
+    restart: unless-stopped
+    environment:
+      TZ: America/Denver
+      JELLYFIN_DATA_DIR: /config
+      JELLYFIN_CACHE_DIR: /cache
+      JELLYFIN_CONFIG_DIR: /config/config
+      JELLYFIN_LOG_DIR: /config/log
+      JELLYFIN_FFMPEG: /usr/lib/jellyfin-ffmpeg/ffmpeg
+    volumes:
+      - /var/lib/jellyfin:/config
+      - /var/cache/jellyfin:/cache
+      - /media/masaki/scratch:/media/masaki/scratch:ro
+      - /media/masaki/Expansion:/media/masaki/Expansion:ro
